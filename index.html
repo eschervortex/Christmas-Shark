@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas — Hypersonic Shark E-Card</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top center, #0f2537 0%, #07131e 55%, #03090f 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-festive {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* 3D Card Flip Perspective */
+        .scene {
+            perspective: 1600px;
+        }
+
+        .card-3d {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        .card-3d.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.5rem;
+            overflow: hidden;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Ambient warm glow matching the shark's red-hot nose */
+        .card-glow {
+            box-shadow: 0 25px 60px -15px rgba(249, 115, 22, 0.28),
+                        0 0 0 1px rgba(251, 191, 36, 0.28);
+        }
+
+        .glow-text-amber {
+            text-shadow: 0 0 20px rgba(251, 146, 60, 0.7), 0 0 38px rgba(220, 38, 38, 0.45);
+        }
+
+        .glow-text-gold {
+            text-shadow: 0 0 22px rgba(251, 191, 36, 0.55);
+        }
+
+        /* Falling Snow Canvas */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Festive button pulse */
+        @keyframes pulseGold {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(251, 191, 36, 0);
+            }
+        }
+        .pulse-btn {
+            animation: pulseGold 2.4s infinite;
+        }
+
+        /* Red nose beacon pulse on the back of the card */
+        @keyframes nosePulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.85;
+                box-shadow: 0 0 18px 4px rgba(239, 68, 68, 0.8);
+            }
+            50% {
+                transform: scale(1.18);
+                opacity: 1;
+                box-shadow: 0 0 28px 8px rgba(249, 115, 22, 0.95);
+            }
+        }
+        .nose-beacon {
+            animation: nosePulse 1.8s ease-in-out infinite;
+        }
+
+        /* Twinkling corner stars */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.35; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.12); }
+        }
+        .twinkle {
+            animation: twinkle 3s ease-in-out infinite;
+        }
+        .twinkle-delay {
+            animation: twinkle 3.6s ease-in-out 1.2s infinite;
+        }
+    </style>
+</head>
+<body class="text-white flex flex-col items-center justify-center p-4 sm:p-6 md:p-10 relative">
+
+    <!-- Falling Snowflakes Background -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Main Centered Container -->
+    <main class="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center">
+
+        <!-- Subtle Header Label -->
+        <p class="text-amber-300/85 text-xs sm:text-sm uppercase tracking-[0.25em] font-semibold mb-4 text-center">
+            Holiday Transmission • Mach 5 Delivery
+        </p>
+
+        <!-- 3D Flip Card Scene -->
+        <div class="scene w-full aspect-[4/5] sm:aspect-[4/3] max-h-[640px]">
+            <div id="ecard" class="card-3d card-glow rounded-3xl" role="button" tabindex="0" aria-label="Interactive Christmas e-card. Click to flip open.">
+
+                <!-- ==================== FRONT COVER ==================== -->
+                <div class="card-face card-front bg-gradient-to-b from-[#0d2235] via-[#091826] to-[#050d16] border border-amber-400/35 flex flex-col justify-between p-4 sm:p-6">
+
+                    <!-- Top Festive Ribbon -->
+                    <div class="flex items-center justify-between text-amber-300/90 text-xs font-medium tracking-wider uppercase mb-2 px-1">
+                        <span class="flex items-center gap-1.5">
+                            <span class="inline-block w-2 h-2 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
+                            Special Delivery
+                        </span>
+                        <span class="twinkle text-base">✦</span>
+                    </div>
+
+                    <!-- Question Heading -->
+                    <div class="text-center px-1 sm:px-2 pb-3">
+                        <h1 class="font-festive text-xl sm:text-2xl md:text-[1.75rem] font-bold leading-snug text-white drop-shadow">
+                            What do Rudolph and a hypersonic missile have in common?
+                        </h1>
+                    </div>
+
+                    <!-- Shark Image Frame (relative src="shark.jpg") -->
+                    <div class="relative w-full flex-1 min-h-0 rounded-2xl overflow-hidden border-2 border-amber-400/55 shadow-[0_0_30px_rgba(249,115,22,0.2)] bg-[#06131f] flex items-center justify-center">
+                        <img
+                            id="front-shark-img"
+                            src="shark.jpg"
+                            alt="Hypersonic shark missile wearing a Santa hat with a glowing red nose"
+                            class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                            onerror="handleImageError(this, 'front-fallback-note');"
+                        />
+                        <!-- Friendly fallback note shown only if shark.jpg isn't in the same folder yet -->
+                        <div id="front-fallback-note" class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center bg-[#071522]/95">
+                            <span class="text-3xl mb-2" aria-hidden="true">🦈🎅</span>
+                            <p class="text-amber-300 font-semibold text-sm sm:text-base mb-1">Missing shark.jpg</p>
+                            <p class="text-slate-300 text-xs sm:text-sm max-w-xs leading-relaxed">
+                                Place your shark image named <code class="text-amber-200 bg-white/10 px-1.5 py-0.5 rounded">shark.jpg</code> in the same folder as <code class="text-amber-200 bg-white/10 px-1.5 py-0.5 rounded">index.html</code>.
+                            </p>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050d16]/45 via-transparent to-transparent pointer-events-none"></div>
+                    </div>
+
+                    <!-- Festive Gold Button -->
+                    <div class="pt-4 sm:pt-5 flex justify-center">
+                        <button
+                            id="open-btn"
+                            type="button"
+                            class="pulse-btn inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 hover:from-amber-300 hover:to-yellow-400 text-[#121821] font-bold text-sm sm:text-base shadow-lg border border-amber-200/70 transition transform active:scale-95"
+                        >
+                            <span>Click to Open →</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ==================== INSIDE / REVEAL (BACK) ==================== -->
+                <div class="card-face card-back bg-gradient-to-br from-[#230c14] via-[#0e1b2d] to-[#060f19] border border-amber-400/50 flex flex-col items-center justify-between p-5 sm:p-8 text-center relative">
+
+                    <!-- Ambient radial crimson & gold glow -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-red-600/25 via-orange-500/20 to-amber-400/20 blur-3xl pointer-events-none"></div>
+
+                    <!-- Top Decorative Header -->
+                    <div class="relative z-10 w-full flex items-center justify-between text-amber-300/85 text-lg">
+                        <span class="twinkle">✦</span>
+                        <span class="text-xs uppercase tracking-[0.26em] font-semibold text-amber-300">The Reveal</span>
+                        <span class="twinkle-delay">✧</span>
+                    </div>
+
+                    <!-- Punchline, Thumbnail & Greeting -->
+                    <div class="relative z-10 flex flex-col items-center justify-center my-auto w-full py-2">
+                        <h2 class="font-festive text-3xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-orange-400 to-red-400 glow-text-amber leading-tight mb-4">
+                            A glowing red nose!
+                        </h2>
+
+                        <!-- Shark Thumbnail with Glowing Red Nose Accent -->
+                        <div class="relative w-52 sm:w-64 aspect-video rounded-xl overflow-hidden border-2 border-amber-400/60 shadow-[0_0_28px_rgba(239,68,68,0.4)] mb-4 bg-[#06131f]">
+                            <img
+                                id="back-shark-img"
+                                src="shark.jpg"
+                                alt="Hypersonic shark missile wearing a Santa hat with a glowing red nose"
+                                class="w-full h-full object-cover object-center"
+                                onerror="handleImageError(this, 'back-fallback-note');"
+                            />
+                            <!-- Glowing red nose accent beacon overlay -->
+                            <div class="nose-beacon absolute right-[13%] top-[43%] w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-red-500/80 blur-[2px] pointer-events-none"></div>
+
+                            <!-- Fallback note if shark.jpg isn't alongside index.html -->
+                            <div id="back-fallback-note" class="hidden absolute inset-0 flex-col items-center justify-center p-2 text-center bg-[#071522]/95">
+                                <span class="text-xl mb-1" aria-hidden="true">🔴</span>
+                                <p class="text-amber-300 text-xs font-medium">Add <code class="bg-white/10 px-1 rounded">shark.jpg</code> here</p>
+                            </div>
+                        </div>
+
+                        <div class="w-24 h-px bg-gradient-to-r from-transparent via-amber-400/80 to-transparent mb-3"></div>
+
+                        <h3 class="font-festive italic text-2xl sm:text-4xl font-bold text-amber-300 glow-text-gold mb-2">
+                            Merry Christmas!
+                        </h3>
+
+                        <p class="text-slate-200 text-sm sm:text-base max-w-md leading-relaxed">
+                            Wishing you a high-speed, jolly Christmas!
+                        </p>
+                    </div>
+
+                    <!-- Flip Back Button -->
+                    <div class="relative z-10 pt-2">
+                        <button
+                            id="close-btn"
+                            type="button"
+                            class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-red-900/50 hover:bg-red-800/70 border border-amber-300/45 text-amber-200 font-medium text-sm transition transform active:scale-95 backdrop-blur-sm"
+                        >
+                            <span>← Flip Back</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Subtle footer hint -->
+        <p class="text-slate-400/85 text-xs sm:text-sm mt-5 text-center">
+            Tap or click anywhere on the card to flip between the front and back.
+        </p>
+    </main>
+
+    <script>
+        /**
+         * Shows a friendly inline note if shark.jpg is missing from the same folder.
+         */
+        function handleImageError(imgElement, noteId) {
+            imgElement.style.display = 'none';
+            const note = document.getElementById(noteId);
+            if (note) {
+                note.classList.remove('hidden');
+                note.classList.add('flex');
+            }
+        }
+
+        (function () {
+            const card = document.getElementById('ecard');
+            const openBtn = document.getElementById('open-btn');
+            const closeBtn = document.getElementById('close-btn');
+
+            function toggleCard() {
+                card.classList.toggle('is-flipped');
+            }
+
+            // Click anywhere on card to flip
+            card.addEventListener('click', toggleCard);
+
+            // Accessible keyboard support (Enter / Space)
+            card.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleCard();
+                }
+            });
+
+            // Explicit button handlers (stop propagation to avoid double-toggling)
+            openBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                card.classList.add('is-flipped');
+            });
+
+            closeBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                card.classList.remove('is-flipped');
+            });
+
+            // ========================
+            // Falling Snow Animation
+            // ========================
+            const canvas = document.getElementById('snow-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            let snowflakes = [];
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            function createSnowflakes() {
+                const count = Math.min(Math.floor(window.innerWidth / 14), 90);
+                snowflakes = [];
+                for (let i = 0; i < count; i++) {
+                    snowflakes.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: Math.random() * 2.5 + 0.8,
+                        speedY: Math.random() * 1.1 + 0.35,
+                        speedX: Math.random() * 0.55 - 0.275,
+                        opacity: Math.random() * 0.65 + 0.25
+                    });
+                }
+            }
+
+            function animateSnow() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < snowflakes.length; i++) {
+                    const f = snowflakes[i];
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                    ctx.fill();
+
+                    f.y += f.speedY;
+                    f.x += f.speedX;
+
+                    if (f.y > height + 5) {
+                        f.y = -5;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 5) f.x = -5;
+                    if (f.x < -5) f.x = width + 5;
+                }
+                requestAnimationFrame(animateSnow);
+            }
+
+            window.addEventListener('resize', function () {
+                resizeCanvas();
+                createSnowflakes();
+            });
+
+            window.onload = function () {
+                resizeCanvas();
+                createSnowflakes();
+                animateSnow();
+            };
+        })();
+    </script>
+</body>
+</html>
